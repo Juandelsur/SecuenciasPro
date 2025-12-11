@@ -1,0 +1,43 @@
+# =======================================================
+# CONFIGURACIÓN DE GITATTRIBUTES (CROSS-PLATFORM)
+# =======================================================
+# Este archivo asegura que el proyecto funcione idéntico
+# en Windows, Mac y Linux, normalizando saltos de línea.
+
+# 1. Regla por defecto: 
+# Git detecta si es texto y usa LF en el repo, pero el nativo del OS al bajarlo.
+* text=auto
+
+# 2. Archivos de Código Fuente (Android & Arduino)
+# Aseguramos que siempre se traten como texto.
+*.kt text
+*.java text
+*.xml text
+*.gradle text
+*.pro text
+*.properties text
+*.md text
+*.gitignore text
+
+# Arduino
+*.ino text
+*.cpp text
+*.h text
+
+# 3. Scripts de Compilación (CRÍTICO)
+# El script 'gradlew' (Shell) DEBE tener LF siempre, incluso en Windows.
+# Si esto se baja con CRLF en Windows, Git Bash puede fallar.
+gradlew text eol=lf
+
+# Los scripts Batch (.bat) de Windows DEBEN tener CRLF siempre.
+*.bat text eol=crlf
+
+# 4. Archivos Binarios (NO TOCAR)
+# Git no debe intentar cambiar saltos de línea en imágenes o ejecutables.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.jar binary
+*.apk binary
+*.keystore binary

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.secuenciaspro">
+
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ 1. PERMISOS LEGACY (COMPATIBILIDAD ANDROID 11 O INFERIOR)         ]]]]-->
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ Estos permisos son la base obligatoria para evitar cierres en     ]]]]-->
+<!--    [[[[ teléfonos antiguos (API < 31).                                    ]]]]-->
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ 2. PERMISOS DE UBICACIÓN (EL "PEAJE" DEL ESCÁNER BLE)             ]]]]-->
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ Android exige GPS (Fine Location) para usar BLE en versiones      ]]]]-->
+<!--    [[[[ antiguas porque las balizas permiten triangular la ubicación.     ]]]]-->
+<!--    [[[[ SIN ESTE PERMISO, EL ESCÁNER NO ENCUENTRA NADA.                   ]]]]-->
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ 3. PERMISOS MODERNOS (ANDROID 12 / API 31+)                       ]]]]-->
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ En Android 12, Google separó los permisos por seguridad.          ]]]]-->
+<!--    [[[[ SCAN: Solo para buscar. CONNECT: Solo para conectar.              ]]]]-->
+<!--    [[[[ 'neverForLocation': Permite escanear SIN encender el GPS.         ]]]]-->
+
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"
+        tools:targetApi="s" />
+
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ 4. HARDWARE OPCIONAL                                              ]]]]-->
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ required="false" permite instalar la app en emuladores de PC      ]]]]-->
+<!--    [[[[ que no tienen chip Bluetooth real.                                ]]]]-->
+
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+
+<!--    [[[[ ================================================================= ]]]]-->
+<!--    [[[[ 5. CONFIGURACIÓN DE LA APLICACIÓN                                 ]]]]-->
+<!--    [[[[ ================================================================= ]]]]-->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar"
+        tools:targetApi="31">
+
+<!--        [[[[ 'exported=true' es OBLIGATORIO en Android 12.                 ]]]]-->
+<!--        [[[[ Sin esto, el sistema bloquea el lanzamiento de la actividad.  ]]]]-->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
